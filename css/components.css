@@ -1,0 +1,496 @@
+/* کارت‌ها */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* فرم‌ها */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* دکمه‌ها */
+.btn {
+    padding: 12px 24px;
+    background: var(--gradient-1);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-success {
+    background: var(--gradient-2);
+}
+
+.btn-warning {
+    background: var(--gradient-3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-color), #E91E63);
+}
+
+/* جدول‌ها */
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table th {
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+.table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* کارت‌های خدمت */
+.service-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: scale(1.02);
+}
+
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px;
+    flex-shrink: 0;
+}
+
+.service-icon i {
+    font-size: 30px;
+    color: var(--primary-color);
+}
+
+.service-info {
+    flex-grow: 1;
+}
+
+.service-info h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.service-info p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.service-price {
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.service-price .price {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.service-price .currency {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* کارت‌های نوبت */
+.appointment-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.appointment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.appointment-status {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.appointment-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.detail-item p:first-child {
+    opacity: 0.8;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.detail-item p:last-child {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.appointment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.appointment-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.appointment-actions button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* کارت‌های کارمند */
+.employee-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.employee-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.employee-avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.employee-avatar i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.employee-info {
+    flex-grow: 1;
+}
+
+.employee-info h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.employee-info p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.employee-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.employee-actions button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.employee-actions button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.employee-details p {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.employee-details i {
+    margin-left: 8px;
+}
+
+/* گردش صندوق */
+.cash-flow-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cash-flow-item:last-child {
+    border-bottom: none;
+}
+
+.cash-flow-info h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.cash-flow-info p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.cash-flow-amount {
+    text-align: left;
+}
+
+.cash-flow-amount .amount {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cash-flow-amount .method {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.cash-flow-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.summary-item p:first-child {
+    opacity: 0.8;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.summary-item p:last-child {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* روش‌های پرداخت */
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.payment-method-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-method-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.payment-method-btn.active {
+    background: var(--accent-color);
+    color: var(--primary-color);
+}
+
+/* نمودارها */
+.chart-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    height: 300px;
+    position: relative;
+}
+
+/* گزارش‌ها */
+.report-filters {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 15px;
+    }
+    
+    .app-title {
+        font-size: 24px;
+    }
+    
+    .app-content {
+        padding: 15px;
+    }
+    
+    .service-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .service-icon {
+        margin: 0 0 15px 0;
+    }
+    
+    .service-price {
+        margin-top: 15px;
+    }
+    
+    .appointment-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .cash-flow-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-menu {
+        right: 10px;
+    }
+    
+    .admin-btn {
+        width: 60px;
+        padding: 10px;
+    }
+    
+    .admin-btn span {
+        display: none;
+    }
+}

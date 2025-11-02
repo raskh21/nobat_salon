@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم نوبت دهی - سالن زیبایی عسل</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Jalaali JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jalaali-js@1.2.6/dist/jalaali.js"></script>
+    
+    <style>
+        /* استایل‌های اصلی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(45deg, #00BCD4, #9C27B0, #FF4081, #FFD600);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* هدر */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #FF4081, 0 0 20px #FF4081, 0 0 30px #FF4081;
+        }
+        
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        /* کارت‌ها */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* فرم‌ها */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #FFD600;
+            box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.3);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* دکمه‌ها */
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #9C27B0, #FF4081);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #F44336, #E91E63);
+        }
+        
+        /* صفحات */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* منوی ناوبری */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #9C27B0, #FF4081);
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 12px;
+        }
+        
+        /* کارت‌های خدمت */
+        .service-card {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #FFD600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+        
+        .service-icon i {
+            font-size: 30px;
+            color: #9C27B0;
+        }
+        
+        .service-info {
+            flex-grow: 1;
+        }
+        
+        .service-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .service-info p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .service-price {
+            text-align: left;
+            flex-shrink: 0;
+        }
+        
+        .service-price .price {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .service-price .currency {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* کارت‌های نوبت */
+        .appointment-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .appointment-status {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .appointment-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        
+        .detail-item p:first-child {
+            opacity: 0.8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-item p:last-child {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .appointment-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .appointment-actions button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .appointment-actions button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* زمان‌ها */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .time-slot {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .time-slot.selected {
+            background: #FFD600;
+            color: #9C27B0;
+        }
+        
+        /* روش‌های پرداخت */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .payment-method-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .payment-method-btn.active {
+            background: #FFD600;
+            color: #9C27B0;
+        }
+        
+        /* کارت‌های کارمند */
+        .employee-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .employee-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .employee-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .employee-avatar {
+            width: 80px;
+            height: 80px;
+            background: #FFD600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .employee-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .employee-avatar i {
+            font-size: 36px;
+            color: #9C27B0;
+        }
+        
+        .employee-info {
+            flex-grow: 1;
+        }
+        
+        .employee-info h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .employee-info p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .employee-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .employee-rating .stars {
+            color: #FFD600;
+            margin-left: 5px;
+        }
+        
+        .employee-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .employee-actions button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .employee-actions button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .employee-details {
+            margin-bottom: 15px;
+        }
+        
+        .employee-details p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .employee-details i {
+            margin-left: 8px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .employee-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-item .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD600;
+            display: block;
+        }
+        
+        .stat-item .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .employee-bio {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+        
+        .employee-bio h4 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .employee-bio p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .employee-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .specialty-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* گردش صندوق */
+        .cash-flow-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cash-flow-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cash-flow-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .cash-flow-info p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .cash-flow-amount {
+            text-align: left;
+        }
+        
+        .cash-flow-amount .amount {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .cash-flow-amount .method {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .cash-flow-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .summary-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        
+        .summary-item p:first-child {
+            opacity: 0.8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .summary-item p:last-child {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        /* فیلترها */
+        .filter-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* جدول‌ها */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .table th,
+        .table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .table th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+        
+        .table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+            
+            .service-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-icon {
+                margin: 0 0 15px 0;
+            }
+            
+            .service-price {
+                margin-top: 15px;
+            }
+            
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .cash-flow-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .date-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .employee-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .employee-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .employee-avatar {
+                margin: 0 0 15px 0;
+            }
+			/* استایل‌های مدیریتی */
+.admin-badge {
+    background: linear-gradient(135deg, #F44336, #E91E63);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.admin-card {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(233, 30, 99, 0.1));
+    border: 2px solid rgba(244, 67, 54, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.admin-card h3 {
+    color: #F44336;
+    margin-bottom: 15px;
+}
+
+.admin-card .icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #F44336, #E91E63);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.admin-card .icon i {
+    font-size: 24px;
+    color: white;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.admin-stat-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.admin-stat-item .number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #FFD600;
+    margin-bottom: 5px;
+}
+
+.admin-stat-item .label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.admin-action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.admin-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.admin-action-btn i {
+    font-size: 32px;
+    color: #FFD600;
+    margin-bottom: 10px;
+}
+
+.admin-action-btn .text {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.admin-form {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.admin-form h3 {
+    color: #FFD600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.admin-form .form-group {
+    margin-bottom: 20px;
+}
+
+.admin-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #FFD600;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+    outline: none;
+    border-color: #FFD600;
+    box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.admin-form .checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.admin-form .checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-left: 10px;
+}
+
+.admin-form .btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #F44336, #E91E63);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.admin-form .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.admin-logout {
+    background: linear-gradient(135deg, #F44336, #E91E63);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.admin-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* انیمیشن‌های مدیریتی */
+@keyframes adminPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.admin-card:hover {
+    animation: adminPulse 2s infinite;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .admin-actions {
+        grid-template-columns: 1fr;
+    }
+}
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <div class="header">
+        <h1>سیست نوبت دهی انلاین /Rasekh&Ai</h1>
+        <p>سالن زیبایی عسل</p>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="container">
+        <!-- صفحه اصلی -->
+        <div id="home-screen" class="screen active">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 20px;">به سیستم نوبت دهی خوش آمدید!</h2>
+                <p style="text-align: center; line-height: 1.8;">
+                    با استفاده از سیستم رزرو آنلاین ، می‌توانید به راحتی نوبت خود را در سالن زیبایی عسل رزرو کنید.
+                    برای شروع، از منوی پایین یکی از گزینه‌ها را انتخاب کنید.
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h2 style="text-align: center; margin-bottom: 20px;">خدمات ویژه ما</h2>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>کوتاهی حرفه‌ای</h3>
+                        <p>مدل‌های روز اروپایی</p>
+                    </div>
+                    <div class="service-price">
+                        <div class="price">۱۵۰۰</div>
+                        <div class="currency">تومان</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>رنگ موی تخصصی</h3>
+                        <p>رنگ‌های آمونیاک‌-free</p>
+                    </div>
+                    <div class="service-price">
+                        <div class="price">۲۵۰</div>
+                        <div class="currency">تومان</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>اسپا درمانی</h3>
+                        <p>ماساژ صورت و سر</p>
+                    </div>
+                    <div class="service-price">
+                        <div class="price">۳۰۰</div>
+                        <div class="currency">تومان</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه خدمات -->
+        <div id="services-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">خدمات سالن عسل</h2>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div class="service-info">
+                    <h3>کوتاهی حرفه‌ای</h3>
+                    <p>مدل‌های روز اروپایی با بهترین مواد</p>
+                </div>
+                <div class="service-price">
+                    <div class="price">۱۵۰</div>
+                    <div class="currency">تومان</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="service-info">
+                    <h3>رنگ موی تخصصی</h3>
+                    <p>رنگ‌های آمونیاک‌-free و گیاهی</p>
+                </div>
+                <div class="service-price">
+                    <div class="price">۲۵۰</div>
+                    <div class="currency">تومان</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="service-info">
+                    <h3>اسپا درمانی</h3>
+                    <p>ماساژ صورت و سر با روغن‌های گیاهی</p>
+                </div>
+                <div class="service-price">
+                    <div class="price">۳۰۰</div>
+                    <div class="currency">تومان</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="service-info">
+                    <h3>اکستنشن مو</h3>
+                    <p>اکستنشن با موی طبیعی و باکیفیت</p>
+                </div>
+                <div class="service-price">
+                    <div class="price">۴۰۰</div>
+                    <div class="currency">تومان</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hand-sparkles"></i>
+                </div>
+                <div class="service-info">
+                    <h3>مانیکور و پدیکور</h3>
+                    <p>خدمات تخصصی ناخن با بهترین مواد</p>
+                </div>
+                <div class="service-price">
+                    <div class="price">۲۰۰</div>
+                    <div class="currency">تومان</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه کارکنان -->
+        <div id="employees-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">کارکنان سالن</h2>
+            
+            <div class="employee-card">
+                <div class="employee-header">
+                    <div class="employee-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="employee-info">
+                        <h3>مریم احمدی</h3>
+                        <p>مدیر سالن و متخصص رنگ مو</p>
+                        <div class="employee-rating">
+                            <span>۴.۸</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="employee-actions">
+                        <button onclick="viewEmployeeProfile(1)"><i class="fas fa-eye"></i></button>
+                        <button onclick="editEmployee(1)"><i class="fas fa-edit"></i></button>
+                    </div>
+                </div>
+                
+                <div class="employee-details">
+                    <p><i class="fas fa-phone ml-2"></i>۰۹۱۲۳۴۵۶۷۸۹</p>
+                    <p><i class="fas fa-clock ml-2"></i>شنبه تا چهارشنبه ۹-۱۸</p>
+                    <p><i class="fas fa-graduation-cap ml-2"></i>۱۵ سال سابقه کار</p>
+                </div>
+                
+                <div class="employee-specialties">
+                    <span class="specialty-tag">رنگ مو</span>
+                    <span class="specialty-tag">کوتاهی</span>
+                    <span class="specialty-tag">بلیچ</span>
+                </div>
+                
+                <div class="employee-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">۱۲۵۰</span>
+                        <span class="stat-label">مشتری</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۹۸٪</span>
+                        <span class="stat-label">رضایت</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۵</span>
+                        <span class="stat-label">سال</span>
+                    </div>
+                </div>
+                
+                <div class="employee-bio">
+                    <h4>درباره من</h4>
+                    <p>با بیش از ۱۵ سال سابقه در زمینه آرایشگری و رنگ مو، تخصص اصلی من در ارائه خدمات با کیفیت و استفاده از مواد اولیه درجه یک است. همیشه سعی می‌کنم بهترین خدمات را به مشتریان عزیز ارائه دهم.</p>
+                </div>
+            </div>
+            
+            <div class="employee-card">
+                <div class="employee-header">
+                    <div class="employee-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="employee-info">
+                        <h3>سارا محمدی</h3>
+                        <p>متخصص اسپا و مانیکور</p>
+                        <div class="employee-rating">
+                            <span>۴.۹</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="employee-actions">
+                        <button onclick="viewEmployeeProfile(2)"><i class="fas fa-eye"></i></button>
+                        <button onclick="editEmployee(2)"><i class="fas fa-edit"></i></button>
+                    </div>
+                </div>
+                
+                <div class="employee-details">
+                    <p><i class="fas fa-phone ml-2"></i>۰۹۱۵۶۷۸۹۰۱۲</p>
+                    <p><i class="fas fa-clock ml-2"></i>شنبه تا چهارشنبه ۱۰-۱۹</p>
+                    <p><i class="fas fa-graduation-cap ml-2"></i>۱۰ سال سابقه کار</p>
+                </div>
+                
+                <div class="employee-specialties">
+                    <span class="specialty-tag">اسپا</span>
+                    <span class="specialty-tag">مانیکور</span>
+                    <span class="specialty-tag">پدیکور</span>
+                </div>
+                
+                <div class="employee-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">۸۹۰</span>
+                        <span class="stat-label">مشتری</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۹۹٪</span>
+                        <span class="stat-label">رضایت</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۳</span>
+                        <span class="stat-label">سال</span>
+                    </div>
+                </div>
+                
+                <div class="employee-bio">
+                    <h4>درباره من</h4>
+                    <p>متخصص در زمینه خدمات اسپا و زیبایی ناخن با استفاده از بهترین مواد و تجهیزات. هدف من ارائه آرامش و زیبایی به مشتریان عزیز است.</p>
+                </div>
+            </div>
+            
+            <div class="employee-card">
+                <div class="employee-header">
+                    <div class="employee-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="employee-info">
+                        <h3>زهرا رضایی</h3>
+                        <p>متخصص اکستنشن و شینیون</p>
+                        <div class="employee-rating">
+                            <span>۴.۷</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="employee-actions">
+                        <button onclick="viewEmployeeProfile(3)"><i class="fas fa-eye"></i></button>
+                        <button onclick="editEmployee(3)"><i class="fas fa-edit"></i></button>
+                    </div>
+                </div>
+                
+                <div class="employee-details">
+                    <p><i class="fas fa-phone ml-2"></i>۰۹۱۹۸۷۶۵۴۳۲</p>
+                    <p><i class="fas fa-clock ml-2"></i>شنبه تا چهارشنبه ۱۱-۲۰</p>
+                    <p><i class="fas fa-graduation-cap ml-2"></i>۸ سال سابقه کار</p>
+                </div>
+                
+                <div class="employee-specialties">
+                    <span class="specialty-tag">اکستنشن</span>
+                    <span class="specialty-tag">شینیون</span>
+                    <span class="specialty-tag">کراتینه</span>
+                </div>
+                
+                <div class="employee-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">۶۵۰</span>
+                        <span class="stat-label">مشتری</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۹۷٪</span>
+                        <span class="stat-label">رضایت</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">۴</span>
+                        <span class="stat-label">سال</span>
+                    </div>
+                </div>
+                
+                <div class="employee-bio">
+                    <h4>درباره من</h4>
+                    <p>متخصص در زمینه اکستنشن مو و شینیون با استفاده از موهای طبیعی و باکیفیت. همیشه در تلاش هستم تا بهترین مدل‌ها را طبق سلیقه مشتری اجرا کنم.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه نوبت‌ها -->
+        <div id="appointments-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">نوبت‌های من</h2>
+            
+            <div class="filter-card">
+                <div class="filter-header">
+                    <label style="font-weight: bold;">محدوده تاریخ:</label>
+                    <button onclick="resetDateFilter()" style="background: none; border: none; color: #FFD600; cursor: pointer;">بازنشانی</button>
+                </div>
+                <div class="date-inputs">
+                    <input type="text" id="date-from" class="form-control" placeholder="از تاریخ">
+                    <input type="text" id="date-to" class="form-control" placeholder="تا تاریخ">
+                </div>
+                <button onclick="filterAppointments()" class="btn btn-block">اعمال فیلتر</button>
+            </div>
+            
+            <div class="appointment-card">
+                <div class="appointment-header">
+                    <div>
+                        <h3>کوتاهی حرفه‌ای</h3>
+                        <p>مسئول سرویس: مریم احمدی</p>
+                    </div>
+                    <div class="appointment-status">تایید شده</div>
+                </div>
+                <div class="appointment-details">
+                    <div class="detail-item">
+                        <p>تاریخ</p>
+                        <p>۱۴۰۳/۰۵/۱۵</p>
+                    </div>
+                    <div class="detail-item">
+                        <p>ساعت</p>
+                        <p>۱۴:۰۰</p>
+                    </div>
+                </div>
+                <div class="appointment-actions">
+                    <button><i class="fas fa-receipt ml-2"></i>فاکتور</button>
+                    <button><i class="fas fa-phone ml-2"></i>تماس</button>
+                </div>
+            </div>
+            
+            <div class="appointment-card">
+                <div class="appointment-header">
+                    <div>
+                        <h3>رنگ موی تخصصی</h3>
+                        <p>مسئول سرویس: سارا محمدی</p>
+                    </div>
+                    <div class="appointment-status">در حال بررسی</div>
+                </div>
+                <div class="appointment-details">
+                    <div class="detail-item">
+                        <p>تاریخ درخواست</p>
+                        <p>۱۴۰۳/۰۵/۱۰</p>
+                    </div>
+                    <div class="detail-item">
+                        <p>ساعت پیشنهادی</p>
+                        <p>۱۰:۰۰</p>
+                    </div>
+                </div>
+                <button onclick="cancelAppointment()" class="btn btn-block btn-danger" style="margin-top: 15px;">لغو درخواست</button>
+            </div>
+        </div>
+
+        <!-- صفحه پروفایل -->
+        <div id="profile-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">پروفایل کاربری</h2>
+            
+            <div class="card">
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label>نام و نام خانوادگی</label>
+                        <input type="text" class="form-control" placeholder="نام خود را وارد کنید">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>شماره تماس</label>
+                        <input type="tel" class="form-control" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ایمیل (اختیاری)</label>
+                        <input type="email" class="form-control" placeholder="example@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاریخ تولد</label>
+                        <input type="text" id="birthdate" class="form-control" placeholder="۱۳۷۰/۰۵/۱۵">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">ثبت اطلاعات</button>
+                </form>
+                
+                <div id="profile-info" style="display: none;">
+                    <div style="background: linear-gradient(135deg, #FFD600, #FF9800); padding: 30px; border-radius: 20px; text-align: center; margin-bottom: 30px;">
+                        <i class="fas fa-id-card" style="font-size: 40px; margin-bottom: 10px;"></i>
+                        <h3 style="font-size: 24px; margin-bottom: 10px;">شناسه کاربری شما</h3>
+                        <div id="user-id" style="font-size: 28px; font-weight: bold; color: #9C27B0;">#ASL-123456</div>
+                    </div>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 20px;">
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <span>نام:</span>
+                            <span id="user-name" style="font-weight: bold;">سارا محمدی</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <span>شماره تماس:</span>
+                            <span id="user-phone" style="font-weight: bold;">۰۹۱۲۳۴۵۶۷۸۹</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <span>تاریخ تولد:</span>
+                            <span id="user-birthdate" style="font-weight: bold;">۱۳۷۰/۰۵/۱۵</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0;">
+                            <span>تاریخ عضویت:</span>
+                            <span style="font-weight: bold;">۱۴۰۳/۰۵/۱۰</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="editProfile()" class="btn btn-block btn-success" style="margin-top: 30px;">ویرایش اطلاعات</button>
+                    
+                    <button onclick="showAdminPanel()" class="btn btn-block" style="margin-top: 15px; background: linear-gradient(135deg, #F44336, #E91E63);">
+                        <i class="fas fa-cog ml-2"></i>پنل مدیریت
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه مدیریت کارکنان -->
+        <div id="admin-employees-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">مدیریت کارکنان</h2>
+            
+            <div class="card">
+                <button onclick="showAddEmployeeForm()" class="btn btn-block btn-success" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus ml-2"></i>افزودن کارمند جدید
+                </button>
+                
+                <div id="add-employee-form" style="display: none;">
+                    <div class="form-group">
+                        <label>نام و نام خانوادگی</label>
+                        <input type="text" id="employee-name" class="form-control" placeholder="نام کارمند">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تخصص</label>
+                        <select id="employee-specialty" class="form-control">
+                            <option>کوتاهی مو</option>
+                            <option>رنگ مو</option>
+                            <option>اسپا درمانی</option>
+                            <option>اکستنشن مو</option>
+                            <option>مانیکور و پدیکور</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>شماره تماس</label>
+                        <input type="tel" id="employee-phone" class="form-control" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ساعات کاری</label>
+                        <input type="text" id="employee-hours" class="form-control" placeholder="شنبه تا چهارشنبه ۹-۱۸">
+                    </div>
+                    
+                    <button onclick="addEmployee()" class="btn btn-block">ثبت کارمند</button>
+                </div>
+            </div>
+            
+            <div id="employees-list">
+                <div class="employee-card">
+                    <div class="employee-header">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>مریم احمدی</h3>
+                            <p>مدیر سالن و متخصص رنگ مو</p>
+                        </div>
+                        <div class="employee-actions">
+                            <button onclick="editEmployee(1)"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteEmployee(1)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="employee-details">
+                        <p><i class="fas fa-phone ml-2"></i>۰۹۱۲۳۴۵۶۷۸۹</p>
+                        <p><i class="fas fa-clock ml-2"></i>شنبه تا چهارشنبه ۹-۱۸</p>
+                    </div>
+                </div>
+                
+                <div class="employee-card">
+                    <div class="employee-header">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>سارا محمدی</h3>
+                            <p>متخصص اسپا و مانیکور</p>
+                        </div>
+                        <div class="employee-actions">
+                            <button onclick="editEmployee(2)"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteEmployee(2)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="employee-details">
+                        <p><i class="fas fa-phone ml-2"></i>۰۹۱۵۶۷۸۹۰۱۲</p>
+                        <p><i class="fas fa-clock ml-2"></i>شنبه تا چهارشنبه ۱۰-۱۹</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه صندوق و فاکتور -->
+        <div id="cashier-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">صندوق و فاکتور</h2>
+            
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">صدور فاکتور جدید</h3>
+                
+                <div class="form-group">
+                    <label>شماره نوبت</label>
+                    <input type="text" id="invoice-appointment" class="form-control" placeholder="#RB-789456">
+                </div>
+                
+                <div class="form-group">
+                    <label>نام مشتری</label>
+                    <input type="text" id="invoice-customer" class="form-control" placeholder="نام مشتری">
+                </div>
+                
+                <div class="form-group">
+                    <label>خدمت ارائه شده</label>
+                    <select id="invoice-service" class="form-control">
+                        <option>کوتاهی حرفه‌ای - ۱۵۰ تومان</option>
+                        <option>رنگ موی تخصصی - ۲۵۰ تومان</option>
+                        <option>اسپا درمانی - ۳۰۰ تومان</option>
+                        <option>اکستنشن مو - ۴۰۰ تومان</option>
+                        <option>مانیکور و پدیکور - ۲۰۰ تومان</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>مسئول سرویس</label>
+                    <select id="invoice-employee" class="form-control">
+                        <option>مریم احمدی</option>
+                        <option>سارا محمدی</option>
+                        <option>زهرا رضایی</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>مبلغ کل</label>
+                    <input type="number" id="invoice-amount" class="form-control" placeholder="مبلغ به تومان">
+                </div>
+                
+                <div class="form-group">
+                    <label>روش پرداخت</label>
+                    <div class="payment-methods">
+                        <button type="button" onclick="setPaymentMethod('cash')" class="payment-method-btn" id="cash-btn">نقدی</button>
+                        <button type="button" onclick="setPaymentMethod('card')" class="payment-method-btn" id="card-btn">کارتخوان</button>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="card-reader-group" style="display: none;">
+                    <label>شماره کارتخوان</label>
+                    <input type="text" id="card-reader-number" class="form-control" placeholder="شماره ترمینال">
+                </div>
+                
+                <button onclick="generateInvoice()" class="btn btn-block btn-warning">صدور فاکتور</button>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">گردش صندوق امروز</h3>
+                
+                <div class="cash-flow-item">
+                    <div class="cash-flow-info">
+                        <h4>فاکتور #INV-001</h4>
+                        <p>کوتاهی حرفه‌ای | مریم احمدی</p>
+                    </div>
+                    <div class="cash-flow-amount">
+                        <p class="amount">۱۵۰ تومان</p>
+                        <p class="method">نقدی</p>
+                    </div>
+                </div>
+                
+                <div class="cash-flow-item">
+                    <div class="cash-flow-info">
+                        <h4>فاکتور #INV-002</h4>
+                        <p>رنگ موی تخصصی | سارا محمدی</p>
+                    </div>
+                    <div class="cash-flow-amount">
+                        <p class="amount">۲۵۰ تومان</p>
+                        <p class="method">کارتخوان</p>
+                    </div>
+                </div>
+                
+                <div class="cash-flow-summary">
+                    <div class="summary-item">
+                        <p>جمع کل:</p>
+                        <p>۴۰۰ تومان</p>
+                    </div>
+                    <div class="summary-item">
+                        <p>نقدی:</p>
+                        <p>۱۵۰ تومان</p>
+                    </div>
+                    <div class="summary-item">
+                        <p>کارتخوان:</p>
+                        <p>۲۵۰ تومان</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه گزارش‌گیری -->
+        <div id="reports-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">گزارش‌گیری</h2>
+            
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">فیلتر گزارش</h3>
+                
+                <div class="form-group">
+                    <label>نوع گزارش</label>
+                    <select id="report-type" class="form-control">
+                        <option>گردش صندوق</option>
+                        <option>عملکرد کارکنان</option>
+                        <option>خدمات ارائه شده</option>
+                        <option>مشتریان وفادار</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>بازه زمانی</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="text" class="form-control" placeholder="از تاریخ">
+                        <input type="text" class="form-control" placeholder="تا تاریخ">
+                    </div>
+                </div>
+                
+                <button onclick="generateReport()" class="btn btn-block">تولید گزارش</button>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">نمودار گردش صندوق</h3>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 20px; margin-bottom: 20px; height: 300px; display: flex; align-items: center; justify-content: center;">
+                    <p style="text-align: center; opacity: 0.7;">نمودار گردش صندوق اینجا نمایش داده می‌شود</p>
+                </div>
+                
+                <div class="cash-flow-summary">
+                    <div class="summary-item">
+                        <p>درآمد کل:</p>
+                        <p>۲,۵۰۰,۰۰۰ تومان</p>
+                    </div>
+                    <div class="summary-item">
+                        <p>تعداد فاکتورها:</p>
+                        <p>۲۵ عدد</p>
+                    </div>
+                    <div class="summary-item">
+                        <p>میانگین درآمد:</p>
+                        <p>۱۰۰,۰۰۰ تومان</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">جزئیات گزارش</h3>
+                
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>تاریخ</th>
+                                <th>نام مشتری</th>
+                                <th>خدمت</th>
+                                <th>مسئول سرویس</th>
+                                <th>مبلغ</th>
+                                <th>روش پرداخت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>۱۴۰۳/۰۵/۱۵</td>
+                                <td>زهرا احمدی</td>
+                                <td>کوتاهی حرفه‌ای</td>
+                                <td>مریم احمدی</td>
+                                <td>۱۵۰ تومان</td>
+                                <td>نقدی</td>
+                            </tr>
+                            <tr>
+                                <td>۱۴۰۳/۰۵/۱۵</td>
+                                <td>سارا محمدی</td>
+                                <td>رنگ موی تخصصی</td>
+                                <td>سارا محمدی</td>
+                                <td>۲۵۰ تومان</td>
+                                <td>کارتخوان</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه رزرو نوبت -->
+        <div id="book-screen" class="screen">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">رزرو نوبت جدید</h2>
+            
+            <div class="card">
+                <form id="appointment-form">
+                    <div class="form-group">
+                        <label>انتخاب خدمت</label>
+                        <select id="booking-service" class="form-control">
+                            <option>کوتاهی حرفه‌ای - ۱۵۰ تومان</option>
+                            <option>رنگ موی تخصصی - ۲۵۰ تومان</option>
+                            <option>اسپا درمانی - ۳۰۰ تومان</option>
+                            <option>اکستنشن مو - ۴۰۰ تومان</option>
+                            <option>مانیکور و پدیکور - ۲۰۰ تومان</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>انتخاب سرویس‌دهنده</label>
+                        <select id="booking-employee" class="form-control">
+                            <option value="">بدون انتخاب (هر کسی که موجود باشد)</option>
+                            <option value="1">مریم احمدی - مدیر سالن و متخصص رنگ مو (۴.۸★)</option>
+                            <option value="2">سارا محمدی - متخصص اسپا و مانیکور (۴.۹★)</option>
+                            <option value="3">زهرا رضایی - متخصص اکستنشن و شینیون (۴.۷★)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاریخ مورد نظر</label>
+                        <input type="text" id="appointment-date" class="form-control" placeholder="۱۴۰۳/۰۵/۱۵">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ساعت پیشنهادی</label>
+                        <div class="time-slots">
+                            <button type="button" class="time-slot">۹:۰۰</button>
+                            <button type="button" class="time-slot">۱۱:۰۰</button>
+                            <button type="button" class="time-slot">۱۴:۰۰</button>
+                            <button type="button" class="time-slot">۱۶:۰۰</button>
+                            <button type="button" class="time-slot">۱۸:۰۰</button>
+                            <button type="button" class="time-slot">۲۰:۰۰</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>توضیحات (اختیاری)</label>
+                        <textarea class="form-control" rows="4" placeholder="توضیحات خود را وارد کنید..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">ثبت درخواست نوبت</button>
+                </form>
+                
+                <div id="booking-confirmation" style="display: none;">
+                    <div style="background: linear-gradient(135deg, #4CAF50, #8BC34A); padding: 30px; border-radius: 20px; text-align: center;">
+                        <i class="fas fa-check-circle" style="font-size: 60px; margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 24px; margin-bottom: 10px;">درخواست شما ثبت شد!</h3>
+                        <p style="margin-bottom: 20px;">منتظر تایید نهایی از طرف سالن باشید</p>
+                        <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 15px;">
+                            <p style="margin-bottom: 5px;">کد رهگیری:</p>
+                            <p style="font-size: 24px; font-weight: bold;">#RB-789456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- منوی ناوبری -->
+    <div class="nav-bar">
+        <div class="nav-items">
+            <button class="nav-item active" onclick="showScreen('home-screen')">
+                <i class="fas fa-home"></i>
+                <span>خانه</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('services-screen')">
+                <i class="fas fa-th-large"></i>
+                <span>خدمات</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('employees-screen')">
+                <i class="fas fa-users"></i>
+                <span>کارکنان</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('appointments-screen')">
+                <i class="fas fa-calendar-check"></i>
+                <span>نوبت‌ها</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('profile-screen')">
+                <i class="fas fa-user"></i>
+                <span>پروفایل</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // تبدیل تاریخ میلادی به شمسی
+        function toJalali(date) {
+            const jDate = jalaali.toJalaali(date.getFullYear(), date.getMonth() + 1, date.getDate());
+            return `${jDate.jy}/${jDate.jm.toString().padStart(2, '0')}/${jDate.jd.toString().padStart(2, '0')}`;
+        }
+        
+        // تنظیم تاریخ امروز به صورت شمسی
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const jalaliToday = toJalali(today);
+            
+            // تنظیم فیلدهای تاریخ
+            document.getElementById('appointment-date').value = jalaliToday;
+            document.getElementById('date-from').value = jalaliToday;
+            document.getElementById('date-to').value = jalaliToday;
+            document.getElementById('birthdate').value = '۱۳۷۰/۰۵/۱۵';
+            
+            // انتخاب ساعت پیش‌فرض
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        });
+        
+        // نمایش صفحات
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            
+            // به‌روزرسانی منوی ناوبری
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // پیدا کردن دکمه منوی مربوطه و فعال کردن آن
+            const navItem = document.querySelector(`[onclick="showScreen('${screenId}')"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+            }
+        }
+        
+        // ثبت پروفایل
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // شبیه‌سازی ثبت اطلاعات
+            const userId = '#ASL-' + Math.floor(Math.random() * 1000000);
+            document.querySelector('#user-id').textContent = userId;
+            
+            // نمایش اطلاعات ثبت شده
+            document.getElementById('profile-form').style.display = 'none';
+            document.getElementById('profile-info').style.display = 'block';
+        });
+        
+        // ویرایش پروفایل
+        function editProfile() {
+            document.getElementById('profile-form').style.display = 'block';
+            document.getElementById('profile-info').style.display = 'none';
+        }
+        
+        // نمایش پنل مدیریت
+        function showAdminPanel() {
+            showScreen('admin-employees-screen');
+        }
+        
+        // نمایش فرم افزودن کارمند
+        function showAddEmployeeForm() {
+            document.getElementById('add-employee-form').style.display = 'block';
+        }
+        
+        // افزودن کارمند
+        function addEmployee() {
+            const name = document.getElementById('employee-name').value;
+            const specialty = document.getElementById('employee-specialty').value;
+            const phone = document.getElementById('employee-phone').value;
+            const hours = document.getElementById('employee-hours').value;
+            
+            // شبیه‌سازی افزودن کارمند
+            alert(`کارمند ${name} با موفقیت اضافه شد`);
+            
+            // پنهان کردن فرم
+            document.getElementById('add-employee-form').style.display = 'none';
+            
+            // پاک کردن فرم
+            document.getElementById('employee-name').value = '';
+            document.getElementById('employee-specialty').value = '';
+            document.getElementById('employee-phone').value = '';
+            document.getElementById('employee-hours').value = '';
+        }
+        
+        // مشاهده پروفایل کارمند
+        function viewEmployeeProfile(id) {
+            alert(`نمایش پروفایل کارمند با شناسه ${id}`);
+        }
+        
+        // ویرایش کارمند
+        function editEmployee(id) {
+            alert(`ویرایش کارمند با شناسه ${id}`);
+        }
+        
+        // حذف کارمند
+        function deleteEmployee(id) {
+            if (confirm('آیا از حذف این کارمند مطمئن هستید؟')) {
+                alert(`کارمند با شناسه ${id} حذف شد`);
+            }
+        }
+        
+        // تنظیم روش پرداخت
+        function setPaymentMethod(method) {
+            // حذف کلاس active از همه دکمه‌ها
+            document.querySelectorAll('.payment-method-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // افزودن کلاس active به دکمه انتخاب شده
+            if (method === 'cash') {
+                document.getElementById('cash-btn').classList.add('active');
+                document.getElementById('card-reader-group').style.display = 'none';
+            } else {
+                document.getElementById('card-btn').classList.add('active');
+                document.getElementById('card-reader-group').style.display = 'block';
+            }
+        }
+        
+        // صدور فاکتور
+        function generateInvoice() {
+            const appointment = document.getElementById('invoice-appointment').value;
+            const customer = document.getElementById('invoice-customer').value;
+            const service = document.getElementById('invoice-service').value;
+            const employee = document.getElementById('invoice-employee').value;
+            const amount = document.getElementById('invoice-amount').value;
+            const cardReader = document.getElementById('card-reader-number').value;
+            
+            // شبیه‌سازی صدور فاکتور
+            alert(`فاکتور با موفقیت صادر شد\n\nمشتری: ${customer}\nخدمت: ${service}\nمسئول سرویس: ${employee}\nمبلغ: ${amount} تومان`);
+            
+            // پاک کردن فرم
+            document.getElementById('invoice-appointment').value = '';
+            document.getElementById('invoice-customer').value = '';
+            document.getElementById('invoice-service').value = '';
+            document.getElementById('invoice-employee').value = '';
+            document.getElementById('invoice-amount').value = '';
+            document.getElementById('card-reader-number').value = '';
+            
+            // بازنشانی روش پرداخت
+            document.querySelectorAll('.payment-method-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('card-reader-group').style.display = 'none';
+        }
+        
+        // تولید گزارش
+        function generateReport() {
+            const reportType = document.getElementById('report-type').value;
+            alert(`گزارش ${reportType} با موفقیت تولید شد`);
+        }
+        
+        // ثبت نوبت
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // دریافت اطلاعات فرم
+            const service = document.getElementById('booking-service').value;
+            const employee = document.getElementById('booking-employee').value;
+            const date = document.getElementById('appointment-date').value;
+            const time = document.querySelector('.time-slot.selected')?.textContent;
+            const notes = document.querySelector('textarea').value;
+            
+            // شبیه‌سازی ثبت نوبت
+            document.getElementById('appointment-form').style.display = 'none';
+            document.getElementById('booking-confirmation').style.display = 'block';
+            
+            // نمایش پیام با اطلاعات انتخاب شده
+            let message = `نوبت شما با موفقیت ثبت شد!\n\n`;
+            message += `خدمت: ${service}\n`;
+            if (employee) {
+                const employeeOption = document.querySelector(`#booking-employee option[value="${employee}"]`);
+                message += `سرویس‌دهنده: ${employeeOption.textContent}\n`;
+            }
+            message += `تاریخ: ${date}\n`;
+            message += `ساعت: ${time}\n`;
+            if (notes) {
+                message += `توضیحات: ${notes}\n`;
+            }
+            
+            alert(message);
+            
+            // اطلاع‌رسانی به مدیریت
+            notifyManagement();
+        });
+        
+        // اطلاع‌رسانی به مدیریت
+        function notifyManagement() {
+            // پخش صدای هشدار
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+            audio.play();
+            
+            // نوتیفیکیشن مرورگر
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('نوبت جدید', {
+                    body: 'درخواست نوبت جدید از طرف مشتری ثبت شد',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/3075/3075989.png',
+                    badge: 'https://cdn-icons-png.flaticon.com/512/3075/3075989.png'
+                });
+            }
+        }
+        
+        // فیلتر نوبت‌ها
+        function filterAppointments() {
+            alert('فیلتر بر اساس تاریخ اعمال شد');
+        }
+        
+        // بازنشانی فیلتر
+        function resetDateFilter() {
+            document.getElementById('date-from').value = '';
+            document.getElementById('date-to').value = '';
+        }
+        
+        // لغو نوبت
+        function cancelAppointment() {
+            if (confirm('آیا از لغو این نوبت مطمئن هستید؟')) {
+                alert('نوبت با موفقیت لغو شد');
+            }
+        }
+        
+        // درخواست مجوز نوتیفیکیشن
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
